@@ -11,7 +11,7 @@ jobs:
 
     steps:
       # 1️⃣ 拉取代码
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
 
       # 2️⃣ 安装 Flutter
       - uses: subosito/flutter-action@v2
@@ -31,7 +31,7 @@ jobs:
         run: dir build/windows/x64/runner/Release/
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: windows-release
           path: build/windows/x64/runner/Release/
