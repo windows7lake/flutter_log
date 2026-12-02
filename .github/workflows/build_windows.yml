@@ -3,20 +3,27 @@ name: Build Windows Flutter
 on:
   push:
     branches: [ main ]
-  workflow_dispatch:  # 可以手动触发
+  workflow_dispatch:
 
 jobs:
   build-windows:
     runs-on: windows-latest
-
     steps:
       # 1️⃣ 拉取代码
       - uses: actions/checkout@v6
 
-      # 2️⃣ 安装 Flutter
+      # 2️⃣ 安装 Flutter（升级到支持 VS2026 的版本）
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: 3.35.7
+          flutter-version: 3.38.7      # 3.35.7 → 3.38.7
+          cache: true
+
+      # 🔍 诊断：确认 VS 版本与 Flutter 识别情况（可选，建议先加）
+      - name: Diagnose
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -products * -latest -format json
+          flutter doctor -v
 
       # 3️⃣ 开启 Windows 桌面支持
       - run: flutter config --enable-windows-desktop
